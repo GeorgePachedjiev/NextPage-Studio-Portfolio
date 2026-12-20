@@ -15,7 +15,7 @@ const SITE_CONFIG = {
   },
   /* Put your photo in assets/ and set src, e.g. "assets/georgi.jpg". Leave empty to show the placeholder. */
   portrait: {
-    src: "1.JPG",
+    src: "1.jpg",
     alt: { bg: "Георги Пачеджиев", en: "Georgi Pachedzhiev" },
   },
 };
@@ -48,21 +48,7 @@ const CATEGORIES = {
   experiments: { bg: "Експерименти", en: "Experiments" },
 };
 
-/* ---- A5. Projects -----------------------------------------------------------
-   ┌────────────────────────────────────────────────────────────────────────┐
-   │  ALL 20 ENTRIES BELOW ARE PLACEHOLDERS — replace them with real data.  │
-   └────────────────────────────────────────────────────────────────────────┘
-   Fields:
-     title        string or { bg, en }
-     category     a key from CATEGORIES above
-     description  string or { bg, en }
-     thumbnail    path to an image, e.g. "assets/projects/cafe.jpg" ("" → neutral placeholder)
-     video        path to a short screen recording, e.g. "assets/projects/cafe.mp4" ("" → no demo button)
-     liveUrl      the real website address ("" → no "View project" button)
-     technologies array of strings, e.g. ["HTML", "CSS", "JavaScript"] ([] → no tags)
-     featured     true → shown on the homepage (max SITE_CONFIG.featuredMax)
-     placeholder  true → shows a "Placeholder" badge. DELETE this line for real projects.
-   To add a project: copy a line. To remove: delete a line. The count and filters update by themselves. */
+/* ---- A5. Projects ----------------------------------------------------------- */
 const PH_DESC = {
   //bg: "Заместител — замени с кратко описание на реален проект.",
   //en: "Placeholder — replace with a short description of a real project.",
@@ -96,21 +82,36 @@ const PROJECTS = [
   { title: sampleTitle(21), category: "experiments", description: PH_DESC, thumbnail: "assets/projects/kobreti69.png", video: "assets/projects/kobreti69.mp4", liveUrl: "", technologies: [], featured: false, placeholder: true },
 ];
 
-/* ---- A6. Certificates (shown in the collapsible list under Skills) ----------
-   y = year, m = month (1–12, omit if unknown), issuer is optional. Names are intentionally not translated. */
+/* ---- A6. Featured Credential & Certificates --------------------------------- */
+const FEATURED_CREDENTIAL = {
+  badge: { bg: "Професионална квалификация", en: "Vocational Qualification" },
+  title: {
+    bg: "Свидетелство за валидиране на професионална квалификация",
+    en: "Certificate of Vocational Qualification Validation",
+  },
+  issuer: {
+    bg: "Национална програма „ИТ кариера“ · МОН",
+    en: "National Program \"IT Career\" · Ministry of Education and Science",
+  },
+  professionLabel: { bg: "Професия · Код 481030", en: "Profession · Code 481030" },
+  professionValue: { bg: "Приложен програмист", en: "Application Programmer" },
+  specialtyLabel: { bg: "Специалност · Код 4810301", en: "Specialty · Code 4810301" },
+  specialtyValue: { bg: "Приложно програмиране", en: "Applied Programming" },
+};
+
 const CERTIFICATES = [
-  { name: "Programming Basics with C#",          issuer: "SoftUni", y: 2021, m: 9 },
-  { name: "Programming Fundamentals with C#",    issuer: "SoftUni", y: 2022, m: 1 },
-  { name: "C# Advanced",                          issuer: "SoftUni", y: 2022, m: 5 },
-  { name: "C# OOP",                               issuer: "SoftUni", y: 2022, m: 6 },
-  { name: "JS Advanced",                          issuer: "SoftUni", y: 2022, m: 9 },
-  { name: "JS Applications",                      issuer: "SoftUni", y: 2022, m: 10 },
-  { name: "MS SQL",                               issuer: "SoftUni", y: 2023, m: 1 },
-  { name: "Entity Framework Core",                issuer: "SoftUni", y: 2023, m: 2 },
-  { name: "Software Engineering and DevOps",      issuer: "SoftUni", y: 2023, m: 10 },
-  { name: "Game Development",                     issuer: "Telerik School Academy", y: 2021 },
-  { name: "Introduction to Cybersecurity",        issuer: "Cisco Networking Academy", y: 2026, m: 7 },
-  { name: "Programming Basics with Python",       issuer: "", y: 2026, m: 7 },
+  { name: "Introduction to Cybersecurity",       issuer: "Cisco Networking Academy", y: 2026, m: 7 },
+  { name: "Programming Basics with Python",      issuer: "SoftUni",                  y: 2026, m: 7 },
+  { name: "Software Engineering and DevOps",     issuer: "SoftUni",                  y: 2023, m: 10 },
+  { name: "Entity Framework Core",               issuer: "SoftUni",                  y: 2023, m: 2 },
+  { name: "MS SQL",                              issuer: "SoftUni",                  y: 2023, m: 1 },
+  { name: "JS Applications",                     issuer: "SoftUni",                  y: 2022, m: 10 },
+  { name: "JS Advanced",                         issuer: "SoftUni",                  y: 2022, m: 9 },
+  { name: "C# OOP",                              issuer: "SoftUni",                  y: 2022, m: 6 },
+  { name: "C# Advanced",                         issuer: "SoftUni",                  y: 2022, m: 5 },
+  { name: "Programming Fundamentals with C#",    issuer: "SoftUni",                  y: 2022, m: 1 },
+  { name: "Programming Basics with C#",          issuer: "SoftUni",                  y: 2021, m: 9 },
+  { name: "Game Development",                    issuer: "Telerik School Academy",   y: 2021 },
 ];
 
 
@@ -213,7 +214,8 @@ const I18N = {
     "skills.g3": "Практики",
     "skills.web": "Уеб разработка",
     "skills.responsive": "Адаптивен дизайн",
-    "certs.summary": "Сертификати и обучение ({certs})",
+    "certs.title": "Квалификации и сертификати",
+    "certs.lead": "Официална професионална квалификация и завършени курсове.",
 
     "contact.eyebrow": "Контакти",
     "contact.title": "Имаш идея за сайт? Нека я превърнем в реалност.",
@@ -365,7 +367,8 @@ const I18N = {
     "skills.g3": "Practices",
     "skills.web": "Web development",
     "skills.responsive": "Responsive design",
-    "certs.summary": "Certificates & training ({certs})",
+    "certs.title": "Qualifications & certificates",
+    "certs.lead": "Official vocational qualification and completed courses.",
 
     "contact.eyebrow": "Contact",
     "contact.title": "Have a website idea? Let's bring it to life.",
@@ -798,12 +801,41 @@ const I18N = {
   }
 
   function renderCerts() {
+    const feat = $("#featured-credential");
+    if (feat && typeof FEATURED_CREDENTIAL !== "undefined") {
+      const fc = FEATURED_CREDENTIAL;
+      feat.replaceChildren(
+        el("article", { class: "cred-featured" }, [
+          el("div", {}, [
+            el("span", { class: "cred-featured__badge", text: loc(fc.badge) }),
+            el("h4", { class: "cred-featured__title", text: loc(fc.title) }),
+            el("p", { class: "cred-featured__issuer", text: loc(fc.issuer) }),
+          ]),
+          el("div", { class: "cred-featured__meta" }, [
+            el("div", {}, [
+              el("span", { text: loc(fc.professionLabel) }),
+              el("strong", { text: loc(fc.professionValue) }),
+            ]),
+            el("div", {}, [
+              el("span", { text: loc(fc.specialtyLabel) }),
+              el("strong", { text: loc(fc.specialtyValue) }),
+            ]),
+          ]),
+        ])
+      );
+    }
+
     const list = $("#certs-list");
     if (!list) return;
-    list.replaceChildren(...CERTIFICATES.map((c) => {
-      const meta = [c.issuer, formatDate(c)].filter(Boolean).join(" · ");
-      return el("li", {}, [el("strong", { text: c.name }), el("span", { text: meta })]);
-    }));
+    list.replaceChildren(...CERTIFICATES.map((c) =>
+      el("li", { class: "cert-card" }, [
+        el("div", { class: "cert-card__top" }, [
+          el("span", { class: "cert-card__issuer", text: c.issuer || "Certificate" }),
+          el("span", { class: "cert-card__date", text: formatDate(c) }),
+        ]),
+        el("strong", { class: "cert-card__title", text: c.name }),
+      ])
+    ));
   }
 
   function contactItems() {
