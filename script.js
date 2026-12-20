@@ -93,6 +93,7 @@ const PROJECTS = [
   { title: sampleTitle(18), category: "business",    description: PH_DESC, thumbnail: "assets/projects/kibea.png", video: "assets/projects/kibea.mp4", liveUrl: "", technologies: [], featured: false, placeholder: true },
   { title: sampleTitle(19), category: "ecommerce",   description: PH_DESC, thumbnail: "assets/projects/outcast.png", video: "assets/projects/outcast.mp4", liveUrl: "", technologies: [], featured: false, placeholder: true },
   { title: sampleTitle(20), category: "experiments", description: PH_DESC, thumbnail: "assets/projects/ostrieBarber.png", video: "assets/projects/ostrieBarber.mp4", liveUrl: "", technologies: [], featured: false, placeholder: true },
+  { title: sampleTitle(21), category: "experiments", description: PH_DESC, thumbnail: "assets/projects/kobreti69.png", video: "assets/projects/kobreti69.mp4", liveUrl: "", technologies: [], featured: false, placeholder: true },
 ];
 
 /* ---- A6. Certificates (shown in the collapsible list under Skills) ----------
